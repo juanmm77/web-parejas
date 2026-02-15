@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Planes ❤️</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="/dashboard" class="btn-back">⬅ Volver al Panel</a>
+            <h1>📅 Nuestros Planes</h1>
+        </header>
+
+        <section class="form-section">
+            <form action="/planes" method="POST" class="plan-form">
+                <input type="text" name="titulo" placeholder="¿Qué haremos? (ej: Ir al cine)" required>
+                <textarea name="descripcion" placeholder="Detalles del plan..."></textarea>
+                <button type="submit" class="btn-save">Guardar Plan</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section class="list-section">
+            <h2>Pendientes por hacer:</h2>
+            <div class="planes-grid">
+                
+                <% if (listaPlanes.length === 0) { %>
+                    <p>Aún no hay planes. ¡Escribe el primero arriba! ✨</p>
+                <% } else { %>
+                    
+                    <% listaPlanes.forEach(plan => { %>
+                        <div class="plan-card">
+                            <h3><%= plan.titulo %></h3> <span class="author-tag">Por: <%= plan.creadoPor %></span> <p><%= plan.descripcion %></p> <form action="/planes/eliminar" method="POST">
+                                <input type="hidden" name="id" value="<%= plan.id %>">
+                                <button type="submit" class="btn-delete">Eliminar</button>
+                            </form>
+                        </div>
+                    <% }) %>
+
+                <% } %>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

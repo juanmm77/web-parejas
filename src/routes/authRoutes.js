@@ -9,4 +9,13 @@ router.get('/login', authController.mostrarLogin);
 // Ruta para ENVIAR los datos del formulario
 router.post('/login', authController.login);
 
+router.get('/dashboard', (req, res) => {
+    // Si hay sesión, mostramos el dashboard, si no, al login
+    if (req.session.usuarioId) {
+        res.render('dashboard', { nombre: req.session.nombre });
+    } else {
+        res.redirect('/login');
+    }
+});
+
 module.exports = router;
