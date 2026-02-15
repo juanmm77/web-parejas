@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Panel | Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1>Bienvenido/a, <%= nombre %> ❤️</h1>
+        <a href="/login" class="btn-logout">Cerrar Sesión</a>
+    </header>
+
+    <main class="dashboard-grid">
+        <a href="/planes" class="dash-card">
+            <span class="icon">📅</span>
+            <h3>Planes en Pareja</h3>
+        </a>
+        <a href="/fechas" class="dash-card">
+            <span class="icon">🗓️</span>
+            <h3>Fechas Importantes</h3>
+        </a>
+        <a href="/galeria" class="dash-card">
+            <span class="icon">📸</span>
+            <h3>Galería</h3>
+        </a>
+        <a href="/peliculas" class="dash-card">
+            <span class="icon">🍿</span>
+            <h3>Películas Pendientes</h3>
+        </a>
+    </main>
+</body>
+</html>
